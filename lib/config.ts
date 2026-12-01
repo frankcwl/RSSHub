@@ -48,7 +48,6 @@ export type Config = {
         failoverTimeout?: number;
         healthCheckInterval?: number;
     };
-    flaresolverrUrl?: string;
     pacUri?: string;
     pacScript?: string;
     // access control
@@ -187,8 +186,8 @@ export type Config = {
         cookies?: string;
     };
     hanime1: {
-        username?: string;
-        password?: string;
+        cookie?: string;
+        userAgent?: string;
     };
     hefeng: {
         key?: string;
@@ -524,7 +523,6 @@ const calculateValue = () => {
             failoverTimeout: toInt(envs.PROXY_FAILOVER_TIMEOUT, 5000),
             healthCheckInterval: toInt(envs.PROXY_HEALTH_CHECK_INTERVAL, 60000),
         },
-        flaresolverrUrl: envs.FLARESOLVERR_URL,
         pacUri: envs.PAC_URI,
         pacScript: envs.PAC_SCRIPT,
         // access control
@@ -664,8 +662,8 @@ const calculateValue = () => {
             cookies: envs.GUOZAOKE_COOKIES,
         },
         hanime1: {
-            username: envs.HANIME1_USERNAME,
-            password: envs.HANIME1_PASSWORD,
+            cookie: envs.HANIME1_COOKIE,
+            userAgent: envs.HANIME1_USER_AGENT,
         },
         hefeng: {
             key: envs.HEFENG_KEY,

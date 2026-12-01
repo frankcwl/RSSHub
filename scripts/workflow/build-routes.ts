@@ -8,14 +8,16 @@ import toSource from 'tosource';
 import { getCurrentPath } from '../../lib/utils/helpers';
 const __dirname = getCurrentPath(import.meta.url);
 
-const foloAnalysis = await (
-    await fetch('https://api.follow.is/discover/rsshub-analytics', {
-        headers: {
-            'user-agent': 'RSSHub',
-        },
-    })
-).json();
-const foloAnalysisResult = foloAnalysis.data as Record<string, { subscriptionCount: number; topFeeds: any[] }>;
+// 该接口只用于给路由打 popular 标签，网络不通时不能阻断整个构建
+const foloAnalysis = await fetch('https://api.follow.is/discover/rsshub-analytics', {
+    headers: {
+        'user-agent': 'RSSHub',
+    },
+    signal: AbortSignal.timeout(8000),
+})
+    .then((response) => response.json())
+    .catch(() => ({ data: {} }));
+const foloAnalysisResult = (foloAnalysis?.data ?? {}) as Record<string, { subscriptionCount: number; topFeeds: any[] }>;
 const foloAnalysisTop100 = Object.entries(foloAnalysisResult)
     .sort((a, b) => b[1].subscriptionCount - a[1].subscriptionCount)
     .slice(0, 150);
